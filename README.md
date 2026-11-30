@@ -37,7 +37,7 @@ See [development guide](CONTRIBUTING.md), [architecture](docs/architecture.md) a
 
 <!-- aoc-prio:progress:start -->
 
-0/24 confirmed stars; 0/24 verified parts; 0/12 scaffolded days.
+0/24 confirmed stars; 0/24 verified parts; 1/12 scaffolded days.
 
 | Day | Part | Local state | AoC star | Tests |
 | ---: | ---: | --- | --- | --- |
