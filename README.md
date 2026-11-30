@@ -1,63 +1,71 @@
 # Advent of Code 2026
 
-An independent Rust portfolio for the [2026 Advent of Code event](https://adventofcode.com/2026). Each day is a separate binary. The project uses the Rust standard library and [aoc-rust](https://github.com/jikovec/aoc-rust), pinned to the commit for framework release `v1.0.1` through Cargo.
+Independent [Advent of Code 2026](https://adventofcode.com/2026) solutions in [Prio](https://github.com/trioseed/prio-lang). Each day is a separate Prio program compiled into a native executable through the language's Rust and assembly pipeline. Shared helpers and host tooling come from [aoc-prio](https://github.com/jikovec/aoc-prio), pinned by the Git submodule at `framework/`.
 
-## Getting started
+## Setup
 
-Run `nix develop` on NixOS, or use a Rustup installation on another OS. Run `cargo fetch --locked` once before using Cargo offline.
-
-```sh
-cargo install --locked --git https://github.com/jikovec/aoc-rust --rev 9046fcf3c59df2e0d94a4559d96a99ae74b05454 --bin cargo-aoc
-cargo aoc install-hook
-cargo aoc init --day 1
-cargo aoc readme
-```
-
-Save the manually downloaded input at `inputs/day01.txt`. Add the parser in `src/bin/day01/main.rs` as needed and implement each reference solver in its `partN.rs` module. Change that part's `SOLVER` constant to `Some(solve)`. Return an explicit error for invalid input.
+On Linux with Nix and Python 3:
 
 ```sh
-cargo run --offline --bin day01 -- --part 1
-cargo test --offline --bin day01
-cargo aoc bench --day 1 --part 1
+git clone --recurse-submodules https://github.com/jikovec/advent-of-code-2026.git
+cd advent-of-code-2026
+mkdir -p .aoc
+nix build --out-link .aoc/prio "github:trioseed/prio-lang/$(cat framework/prio-revision)#prio"
+./aoc verify
 ```
 
-See [the development guide](CONTRIBUTING.md), [repository architecture](docs/architecture.md) and [benchmark recording policy](benchmarks/README.md).
+For an existing checkout, run `git submodule update --init` before building the pinned toolchain. The launcher uses `.aoc/prio/bin/prio` by default if present. After acquiring the pinned framework and compiler, daily development can run offline.
+
+## Daily workflow
+
+```sh
+./aoc init --day 1
+# Manually download your personal input to inputs/day01.txt.
+# Implement part1 and part2 in days/day01.prio as they become available.
+./aoc run --day 1 --part 1
+# Author independent synthetic cases in tests/day01.json.
+./aoc test --day 1
+./aoc readme
+./aoc verify
+```
+
+The generated day stub fails explicitly until implemented. The host passes input as JSON through a temporary file; the Prio program receives text and a part number without ambient filesystem or network access. Neither puzzle inputs nor answers are committed. Record a star with `./aoc complete --day 1 --part 1 --confirm-star` only after personally confirming it in Advent of Code.
+
+See [development guide](CONTRIBUTING.md), [architecture](docs/architecture.md) and [fixture format](tests/README.md).
 
 ## Progress
 
-<!-- aoc-rust:progress:start -->
+<!-- aoc-prio:progress:start -->
 
-0/24 stars (0.0%); 0/24 locally implemented parts; 0/12 fully implemented days; 0/12 scaffolded days.
+0/24 confirmed stars; 0/24 verified parts; 0/12 scaffolded days.
 
-Framework `v1.0.1` · Annual release version `v0.1.0`
+| Day | Part | Local state | AoC star | Tests |
+| ---: | ---: | --- | --- | --- |
+| 01 | 1 | not-started | no | - |
+| 01 | 2 | not-started | no | - |
+| 02 | 1 | not-started | no | - |
+| 02 | 2 | not-started | no | - |
+| 03 | 1 | not-started | no | - |
+| 03 | 2 | not-started | no | - |
+| 04 | 1 | not-started | no | - |
+| 04 | 2 | not-started | no | - |
+| 05 | 1 | not-started | no | - |
+| 05 | 2 | not-started | no | - |
+| 06 | 1 | not-started | no | - |
+| 06 | 2 | not-started | no | - |
+| 07 | 1 | not-started | no | - |
+| 07 | 2 | not-started | no | - |
+| 08 | 1 | not-started | no | - |
+| 08 | 2 | not-started | no | - |
+| 09 | 1 | not-started | no | - |
+| 09 | 2 | not-started | no | - |
+| 10 | 1 | not-started | no | - |
+| 10 | 2 | not-started | no | - |
+| 11 | 1 | not-started | no | - |
+| 11 | 2 | not-started | no | - |
+| 12 | 1 | not-started | no | - |
+| 12 | 2 | not-started | no | - |
 
-| Day | Release date | Part | Local progress | AoC star | Reference | Optimized | Tests | Reference mean | Optimized mean | Mean time saved | Profile | Visual | Complexity |
-| ---: | :--- | ---: | :--- | :---: | :---: | :---: | :--- | ---: | ---: | ---: | :---: | :---: | :--- |
-| 01 | 2026-12-01 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 01 | 2026-12-01 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 02 | 2026-12-02 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 02 | 2026-12-02 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 03 | 2026-12-03 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 03 | 2026-12-03 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 04 | 2026-12-04 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 04 | 2026-12-04 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 05 | 2026-12-05 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 05 | 2026-12-05 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 06 | 2026-12-06 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 06 | 2026-12-06 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 07 | 2026-12-07 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 07 | 2026-12-07 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 08 | 2026-12-08 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 08 | 2026-12-08 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 09 | 2026-12-09 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 09 | 2026-12-09 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 10 | 2026-12-10 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 10 | 2026-12-10 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 11 | 2026-12-11 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 11 | 2026-12-11 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 12 | 2026-12-12 | 1 | Not started | - | no | no | - | - | - | - | no | no | - |
-| 12 | 2026-12-12 | 2 | Not started | - | no | no | - | - | - | - | no | no | - |
+<!-- aoc-prio:progress:end -->
 
-<!-- aoc-rust:progress:end -->
-
-Puzzle statements, personal puzzle inputs and copied examples belong with the [original event](https://adventofcode.com/about#faq_copying). Repository fixtures are independently authored. Solution code is available under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
+Puzzle statements, personal inputs and copied examples remain with the [original event](https://adventofcode.com/about#faq_copying). Repository fixtures are independently authored. Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).

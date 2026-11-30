@@ -6,34 +6,21 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          submodules: recursive
           persist-credentials: false
-      - name: Install pinned Rust
-        run: rustup show
-      - name: Fetch dependencies and install the pinned framework CLI
-        shell: bash
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Verify pinned Prio portfolio
         run: |
-          rev=$(sed -nE 's|^source = "git\+https://github.com/jikovec/aoc-rust\?rev=([a-f0-9]{40})#[a-f0-9]{40}"$|\1|p' Cargo.lock)
-          [[ "$rev" =~ ^[a-f0-9]{40}$ ]]
-          cargo fetch --locked
-          cargo install --locked --offline --git https://github.com/jikovec/aoc-rust --rev "$rev" --root "$RUNNER_TEMP/aoc-rust" aoc-rust
-          echo "$RUNNER_TEMP/aoc-rust/bin" >> "$GITHUB_PATH"
-      - name: Check the framework pin, discovery, README and tracked paths
-        run: cargo aoc verify
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --locked --offline --all-targets -- -D warnings
-      - run: cargo build --locked --offline --all-targets
-      - run: cargo test --locked --offline --all-targets
-      - run: cargo test --locked --offline --doc
-      - run: cargo doc --locked --offline --no-deps
-        env:
-          RUSTDOCFLAGS: -D warnings
+          mkdir -p .aoc
+          nix build --out-link .aoc/prio "github:trioseed/prio-lang/$(cat framework/prio-revision)#prio"
+          test "$(git -C framework rev-parse HEAD)" = "$(sed -n '2s/^framework\t//p' progress.tsv)"
+          ./aoc verify
+          git diff --check

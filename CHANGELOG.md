@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.1.0
+## Unreleased — Prio migration
 
-- Added independent daily scaffolding, a configurable event calendar, manual progress and solution-note templates.
-- Pinned the Rust toolchain and shared framework, configured CI, and established incremental release checks.
-- The initial calendar and per-day part counts are recorded in `event.tsv`.
-- Infrastructure only. Zero parts implemented and zero accepted stars. The release contains source and configuration. Verification is recorded in the GitHub release notes.
-- Configured December 1–12 from the organizer's standing schedule. The pre-event calendar confirms the start and will list the individual days during the event.
-- Adopted aoc-rust v1.0.1, including non-interactive Heaptrack recording.
+- Replace Cargo-authored daily infrastructure with Prio day documents and native execution via a pinned aoc-prio submodule.
+- Retain the 2026 event calendar, progress records, existing history and dual license.
+- Add original synthetic verification and CI using the pinned Prio compiler.
+- No puzzle solutions have been authored and no stars recorded during the migration.
+
+The historical v0.1.0 Rust release is retained.

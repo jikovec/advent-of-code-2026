@@ -2,13 +2,14 @@
 /result
 /.direnv/
 /.aoc/
-/.aoc-edit-*.tmp
 /inputs/*
 !/inputs/.gitignore
 /benchmarks/*
 !/benchmarks/README.md
 /profiles/
 /visualizations/
+**/prio-out/
+__pycache__/
 .env
 .env.*
 *.local.*

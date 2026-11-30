@@ -1,17 +1,9 @@
 # Architecture
 
-Cargo discovers each `src/bin/dayNN/main.rs` as its own executable. Each binary owns its parser and part modules. The shared runtime dispatches reference and optional optimized solver functions. Tests use independently authored synthetic inputs.
+The annual repository holds its calendar, progress, original solutions, notes and synthetic fixtures. A Git submodule pins aoc-prio; that revision pins the Prio compiler. Daily source is days/dayNN.prio, with a typed request containing input text and part number and a native entry point dispatching to independent part functions.
 
-`event.tsv` describes the year and ordered calendar. Its columns are day number, Gregorian release date and number of parts. This file can represent gaps in release dates and per-day part counts. Keep progress rows synchronized when changing event configuration. Scaffolding preserves existing source and notes. Adapt existing stubs by hand when reconfiguring their part counts.
+The framework launcher reads ignored UTF-8 input into a temporary JSON file, composes the trusted shared Prio script section with the day document (Prio does not yet support cross-file imports), and invokes the compiler and default sandbox. The solver receives no host capabilities. The launcher returns the program's first returned value; generated Rust, assembly, executables and reports are temporary, not source.
 
-`progress.tsv` tracks all configured day/part pairs. Its first two lines name the annual and framework versions. The column names are fixed. Set local progress to `not-started`, `in-progress`, `implemented` or `verified`. Feature fields take `yes` or `no`, and tests take `passed`, `failed` or `-`. Mean times accept unsigned integer nanoseconds or `-` when unmeasured. Enter short, original complexity notes or `-`. Verification requires a reference implementation and passing tests. Enable optimized availability after adding a reference implementation.
+The calendar and progress records are retained from the original annual repository. event.tsv specifies year, date and part counts; progress.tsv separates local state, fixture evidence and manually confirmed stars. Its legacy optimization, timing, profile and visual columns are preserved but unmeasured until the corresponding Prio tooling exists. The README progress block is regenerated from the tracked records and day discovery. No solutions or stars are fabricated.
 
-`cargo aoc complete` records a star after manual confirmation. A recorded star leaves local progress and tests independent. `cargo aoc readme` renders the marked README region deterministically from these files and discovered binaries. The release version in that section tracks the release being prepared while a new release commit is going through its checks. GitHub Releases provides the publication record.
-
-Private inputs and generated artifacts are ignored. Keep tests, solution notes and any reviewed benchmark summaries separate from those files.
-
-## 2026 calendar
-
-The [official 2026 calendar](https://adventofcode.com/2026) confirms the December 1 opening at 00:00 EST (06:00 CET in Bratislava). The [organizer’s recurring schedule announcement](https://bsky.app/profile/was.tl/post/3m3qskpuqbs2m) specifies 12 days beginning December 1. The pre-event 2026 calendar has yet to list the individual days, so the tracked schedule applies December 1–12 and allows adjustment per day after the official calendar opens.
-
-The Cargo dependency resolves to the commit tagged [aoc-rust v1.0.1](https://github.com/jikovec/aoc-rust/releases/tag/v1.0.1).
+The 2026 schedule is the existing pre-event December 1–12 calendar, subject to adjustment against the official event once it opens. Inputs are downloaded manually. No network access is granted to daily programs.

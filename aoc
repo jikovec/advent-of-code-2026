@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ ! -x "$root/framework/aoc" ]]; then
+    echo "Initialize framework: git submodule update --init" >&2
+    exit 1
+fi
+if [[ -z "${PRIO:-}" && -x "$root/.aoc/prio/bin/prio" ]]; then
+    export PRIO="$root/.aoc/prio/bin/prio"
+fi
+exec "$root/framework/aoc" --root "$root" "$@"

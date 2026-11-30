@@ -1,23 +1,9 @@
-# Development and release workflow
+# Development and verification
 
-The committed toolchain pin is shared by Cargo, the shell and CI. With Nix, run `nix develop`. Use `nix develop .#profiling` for optional Linux profiling tools. With Rustup, the pinned toolchain and components are selected when you run Cargo in the repository.
+Initialize the pinned framework submodule with `git submodule update --init` and install the pinned Prio toolchain using the README. Use `./aoc init --day N` to scaffold without overwriting existing code. Read input manually into the ignored inputs directory; use `./aoc run --day N --part P` or `--input PATH` for alternative inputs.
 
-Run `cargo fetch --locked` during setup. After dependency and tool acquisition, use ordinary Cargo with `--offline --locked`. If the pinned `cargo-aoc` executable is installed, prefix Cargo invocations with `CARGO_NET_OFFLINE=true` on a POSIX shell to keep subprocesses offline. Keep input paths, outputs and profiles in ignored storage.
+Keep puzzle logic in Prio and shared computational utilities in the framework. Add independent synthetic fixture cases to tests/dayNN.json, run `./aoc test --day N` and record evidence accurately in progress.tsv. Run `./aoc readme`, `./aoc verify` and `git diff --check` before pushing. The verify command checks the framework's synthetic tests, discovered day programs, existing fixtures, coverage of locally verified parts, tracked paths and deterministic README progress.
 
-Scaffold a day with `cargo aoc init --day N`. Store manually acquired input as `inputs/dayNN.txt` and use `--input PATH` to run against independently authored fixtures or an alternate file. You may use `cargo run --bin dayNN -- --part P` without installing the CLI. Implement and test the reference variant first. Add an optimized variant when useful, then exercise differential tests and `cargo aoc compare --day N --part P`.
+Only the owner confirms stars; local fixture verification and accepted AoC answers remain distinct. Review tracked content separately for private input, puzzle statements, copied examples and answer values. Update the framework gitlink and the framework record in progress.tsv together when adopting a new framework revision; update the submodule and rebuild its pinned compiler, then verify.
 
-Install the repository-local input audit hook with `cargo aoc install-hook`, then run the local checks before committing.
-
-```sh
-cargo fmt --all --check
-cargo clippy --locked --offline --all-targets -- -D warnings
-cargo build --locked --offline --all-targets
-cargo test --locked --offline --all-targets
-cargo test --locked --offline --doc
-cargo doc --locked --offline --no-deps
-cargo aoc readme --check
-```
-
-Run `cargo aoc verify` to check the tracked input paths, dependency pin and generated progress. From a clean `main`, run `cargo aoc release` to preview release validation. Push the intended release commit and wait for its GitHub CI. Run `cargo aoc release --publish` from that commit on `main` after CI succeeds. The tool checks the remote commit and CI before creating the tag and GitHub release. Update the Cargo package version, lockfile, changelog and generated progress together. Use minor releases for substantial additions and patches for corrections. Reserve `v1.0.0` for a completed portfolio once its acceptance criteria hold. Record stars after confirming them in Advent of Code.
-
-To adopt a new framework, update the explicit Cargo dependency version and full Git commit revision, update `Cargo.lock`, change the framework record in `progress.tsv` and update the installation command in `README.md`, regenerate the progress section and verify. Preserve the pin when trying a local framework checkout with Cargo's command-line `--config 'patch."https://github.com/jikovec/aoc-rust".aoc-rust.path="/absolute/path/to/aoc-rust"'` override in a disposable annual checkout. Cargo can update that checkout's lockfile during the experiment.
+The historical Rust release tooling is not ported. For future releases, use semantic versioning, a matching changelog, exact-commit passing CI, and explicit publication authority. No release is implied by a migration commit.
