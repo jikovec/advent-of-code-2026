@@ -1,0 +1,8 @@
+[
+  {"part": 1, "text": "vrvv\r\n", "expected": 17},
+  {"part": 2, "text": "vrvv\r\n", "expected": 23},
+  {"part": 2, "text": "byrb", "expected": 20},
+  {"part": 2, "text": "rrr", "expected": 18},
+  {"part": 1, "text": "\trg\f b\tor \r\n", "expected": 18},
+  {"part": 2, "text": "\trg\f b\tor \r\n", "expected": 25}
+]

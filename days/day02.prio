@@ -1,0 +1,55 @@
+# Advent of Code 2026 — Day 02
+
+prio: 0.1
+namespace: aoc.y2026.day02
+
+## schema Request
+text: string
+part: integer
+
+## subagent solve
+version: 0.1.0
+purpose: Solve the selected puzzle part
+entry: main
+input: Request
+
+## script main
+```lua
+-- O(b) time for b input bytes. Prio f9b375f emits one gmatch loop with
+-- a lookup in a fixed six-entry table and a bounded update per color.
+function part1(text)
+  local positions = {r = 0, o = 1, y = 2, g = 3, b = 4, v = 5}
+  local current = 0
+  local laps = 0
+  for color in string.gmatch(text, "%S") do
+    local next_position = positions[color]
+    assert(next_position, "invalid waypoint color")
+    -- A non-increasing offset crosses the next red waypoint.
+    if next_position <= current then laps = laps + 1 end
+    current = next_position
+  end
+  return 6 * laps + current
+end
+
+-- O(b) time. Prio emits whitespace removal, a validation scan and at
+-- most five literal searches, each bounded by the input length.
+function part2(text)
+  local program = string.gsub(text, "%s", "")
+  assert(not string.find(program, "[^roygbv]"), "invalid waypoint color")
+  local budget = 6 * #program
+  -- The shortfall from full laps is a backward walk on the color cycle.
+  -- Visiting colors in backward order makes that walk end at its farthest offset.
+  local offset = 5
+  for color in string.gmatch("oygbv", ".") do
+    if string.find(program, color, 1, true) then return budget - offset end
+    offset = offset - 1
+  end
+  return budget
+end
+
+function main(input)
+  if input.part == 1 then return part1(input.text) end
+  if input.part == 2 then return part2(input.text) end
+  error("unsupported part")
+end
+```

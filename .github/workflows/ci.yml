@@ -20,7 +20,8 @@ jobs:
       - name: Verify pinned Prio portfolio
         run: |
           mkdir -p .aoc
-          nix build --out-link .aoc/prio "github:trioseed/prio-lang/$(cat framework/prio-revision)#prio"
+          upstream="github:trioseed/prio-lang/$(cat framework/prio-revision)"
+          nix build --out-link .aoc/prio "$upstream#prio"
           test "$(git -C framework rev-parse HEAD)" = "$(sed -n '2s/^framework\t//p' progress.tsv)"
-          ./aoc verify
+          nix develop "$upstream" --command ./aoc verify
           git diff --check

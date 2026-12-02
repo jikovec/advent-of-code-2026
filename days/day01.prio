@@ -15,12 +15,101 @@ input: Request
 
 ## script main
 ```lua
-function part1(text)
-  error("part 1 not implemented")
+function count_sparse(values)
+  -- Each trie node has at most 16 children and two fields.
+  local root = {}
+  local entries = {}
+  for _, id in ipairs(values) do
+    local node = root
+    local remaining = id
+    while remaining > 0 do
+      local digit = remaining % 16 + 1
+      local child = node[digit]
+      if not child then
+        child = {}
+        node[digit] = child
+      end
+      node = child
+      remaining = remaining // 16
+    end
+    if node.count then
+      node.count = node.count + 1
+    else
+      node.id = id
+      node.count = 1
+      table.insert(entries, node)
+    end
+  end
+  return entries
 end
 
+function rank_id(ids, ranks, id, rank)
+  -- Keep the fourth entry so a tie at the selection boundary is detectable.
+  for slot = 1, 4 do
+    if not ranks[slot] or rank > ranks[slot] then
+      for lower = 4, slot + 1, -1 do
+        ids[lower] = ids[lower - 1]
+        ranks[lower] = ranks[lower - 1]
+      end
+      ids[slot] = id
+      ranks[slot] = rank
+      return
+    end
+  end
+end
+
+function ranked_product(text, direction)
+  local values = {}
+  local low = math.maxinteger
+  local high = 0
+  for line in string.gmatch(text, "[^\r\n]+") do
+    local digits = string.match(line, "^%s*(%d+)%s*$")
+    assert(digits, "expected one container ID per line")
+    local id = tonumber(digits)
+    assert(math.type(id) == "integer", "container ID outside integer range")
+    table.insert(values, id)
+    if id < low then low = id end
+    if id > high then high = id end
+  end
+
+  local ids = {}
+  local ranks = {}
+  -- Bound initialization and scanning by the number of input rows. Compare
+  -- the difference before adding one so the range width cannot overflow.
+  local span = high - low
+  if #values > 0 and span < #values then
+    local counts = {}
+    for slot = 1, span + 1 do counts[slot] = 0 end
+    for _, id in ipairs(values) do
+      local slot = id - low + 1
+      counts[slot] = counts[slot] + 1
+    end
+    for slot, count in ipairs(counts) do
+      if count > 0 then
+        rank_id(ids, ranks, low + (slot - 1), direction * count)
+      end
+    end
+  else
+    local entries = count_sparse(values)
+    for _, entry in ipairs(entries) do
+      rank_id(ids, ranks, entry.id, direction * entry.count)
+    end
+  end
+
+  assert(ids[3], "expected at least three distinct container IDs")
+  assert(ranks[3] ~= ranks[4], "frequency tie at the third container ID")
+  return ids[1] * ids[2] * ids[3]
+end
+
+-- Time: O(b) for b input bytes. The dense range is bounded by the row count,
+-- the fallback takes at most 16 trie steps per ID, and ranking uses four slots.
+function part1(text)
+  return ranked_product(text, 1)
+end
+
+-- Time: O(b) with the same counting and ranking bounds as part 1.
 function part2(text)
-  error("part 2 not implemented")
+  return ranked_product(text, -1)
 end
 
 function main(input)

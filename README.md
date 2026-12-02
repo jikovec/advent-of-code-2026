@@ -4,7 +4,7 @@ Independent [Advent of Code 2026](https://adventofcode.com/2026) solutions in [P
 
 ## Setup
 
-On Linux with Nix and Python 3:
+On Linux with Nix:
 
 ```sh
 git clone --recurse-submodules https://github.com/jikovec/advent-of-code-2026.git
@@ -14,7 +14,7 @@ nix build --out-link .aoc/prio "github:trioseed/prio-lang/$(cat framework/prio-r
 ./aoc verify
 ```
 
-For an existing checkout, run `git submodule update --init` before building the pinned toolchain. The launcher uses `.aoc/prio/bin/prio` by default if present. After acquiring the pinned framework and compiler, daily development can run offline.
+For an existing checkout, run `git submodule update --init` before building the pinned toolchain. The launcher uses `.aoc/prio/bin/prio` by default if present. When Cargo is unavailable it enters the pinned Prio Nix shell. After acquiring the pinned framework, compiler and Cargo dependencies, daily development can run offline.
 
 ## Daily workflow
 
@@ -58,14 +58,14 @@ Personal inputs belong in `inputs/dayNN.txt`. Local copies of puzzle statements 
 
 <!-- aoc-prio:progress:start -->
 
-0/24 confirmed stars; 0/24 verified parts; 1/12 scaffolded days.
+0/24 confirmed stars; 4/24 verified parts; 2/12 scaffolded days.
 
 | Day | Part | Local state | AoC star | Tests |
 | ---: | ---: | --- | --- | --- |
-| 01 | 1 | not-started | no | - |
-| 01 | 2 | not-started | no | - |
-| 02 | 1 | not-started | no | - |
-| 02 | 2 | not-started | no | - |
+| 01 | 1 | verified | no | passed |
+| 01 | 2 | verified | no | passed |
+| 02 | 1 | verified | no | passed |
+| 02 | 2 | verified | no | passed |
 | 03 | 1 | not-started | no | - |
 | 03 | 2 | not-started | no | - |
 | 04 | 1 | not-started | no | - |

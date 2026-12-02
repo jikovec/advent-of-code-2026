@@ -8,4 +8,8 @@ fi
 if [[ -z "${PRIO:-}" && -x "$root/.aoc/prio/bin/prio" ]]; then
     export PRIO="$root/.aoc/prio/bin/prio"
 fi
+if ! command -v cargo >/dev/null 2>&1; then
+    upstream="github:trioseed/prio-lang/$(cat "$root/framework/prio-revision")"
+    exec nix develop "$upstream" --command "$root/framework/aoc" --root "$root" "$@"
+fi
 exec "$root/framework/aoc" --root "$root" "$@"
