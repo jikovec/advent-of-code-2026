@@ -33,6 +33,27 @@ The generated day stub fails explicitly until implemented. The host passes input
 
 See [development guide](CONTRIBUTING.md), [architecture](docs/architecture.md) and [fixture format](tests/README.md).
 
+## Daily puzzles
+
+Official puzzle pages for the twelve-day 2026 event. Links for future days become available as the event progresses.
+
+| Day | Official puzzle |
+| ---: | --- |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) |
+| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) |
+| 03 | [Day 3](https://adventofcode.com/2026/day/3) |
+| 04 | [Day 4](https://adventofcode.com/2026/day/4) |
+| 05 | [Day 5](https://adventofcode.com/2026/day/5) |
+| 06 | [Day 6](https://adventofcode.com/2026/day/6) |
+| 07 | [Day 7](https://adventofcode.com/2026/day/7) |
+| 08 | [Day 8](https://adventofcode.com/2026/day/8) |
+| 09 | [Day 9](https://adventofcode.com/2026/day/9) |
+| 10 | [Day 10](https://adventofcode.com/2026/day/10) |
+| 11 | [Day 11](https://adventofcode.com/2026/day/11) |
+| 12 | [Day 12](https://adventofcode.com/2026/day/12) |
+
+Personal inputs belong in `inputs/dayNN.txt`. Local copies of puzzle statements and examples, if retained, belong in the ignored `.aoc/puzzles/dayNN.md` directory. Do not commit these files.
+
 ## Progress
 
 <!-- aoc-prio:progress:start -->
