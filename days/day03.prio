@@ -15,14 +15,112 @@ input: Request
 
 ## script main
 ```lua
+function read_forest(text)
+  if #text == 0 then return {}, {}, 1 end
+  local map = string.gsub(text, "\r\n", "\n")
+  if string.sub(map, -1) ~= "\n" then
+    map = string.gsub(map, "\r$", "") .. "\n"
+  end
+
+  -- A single bulk conversion gives dense integer indexing by row and column.
+  local cells = {string.byte(map, 1, #map)}
+  local rows = {}
+  local width
+  for line in string.gmatch(map, "([^\n]*)\n") do
+    width = width or #line
+    assert(width > 0 and #line == width, "expected a rectangular forest")
+    assert(not string.find(line, "[^.#]"), "invalid forest cell")
+    local columns = {}
+    for x in string.gmatch(line, "()#") do
+      table.insert(columns, x)
+    end
+    table.insert(rows, columns)
+  end
+  return cells, rows, width + 1
+end
+
+function aligned_squares(cells, rows, stride)
+  local count = 0
+  local tree = string.byte("#")
+  local height = #rows
+  for y = 1, height - 1 do
+    local columns = rows[y]
+    local row_base = (y - 1) * stride
+    local room = height - y
+    for i, x in ipairs(columns) do
+      for j = i + 1, #columns do
+        local right = columns[j]
+        local side = right - x
+        if side > room then break end
+        local bottom_base = row_base + side * stride
+        if cells[bottom_base + x] == tree and cells[bottom_base + right] == tree then
+          count = count + 1
+        end
+      end
+    end
+  end
+  return count
+end
+
+function tilted_squares(cells, rows, stride)
+  local count = 0
+  local tree = string.byte("#")
+  local height = #rows
+  for y = 1, height - 2 do
+    local top = rows[y]
+    if #top > 0 then
+      local last_y = math.min(height - 1, y + top[#top] - 1)
+      for right_y = y + 1, last_y do
+        local right = rows[right_y]
+        local right_count = #right
+        if right_count > 0 then
+          local dy = right_y - y
+          local room = height - right_y
+          local top_base = (y - 1) * stride - dy
+          local right_base = (right_y - 1) * stride - dy
+          local first, last = 1, 0
+          for _, x in ipairs(top) do
+            if x > dy then
+              -- The right vertex must lie in (x, x + room]. Both limits
+              -- only move forward as the top vertex moves right.
+              while first <= right_count and right[first] <= x do first = first + 1 end
+              if first > right_count then break end
+              local limit = x + room
+              while last < right_count and right[last + 1] <= limit do last = last + 1 end
+
+              local top_index = top_base + x
+              for j = first, last do
+                local right_x = right[j]
+                local down = (right_x - x) * stride
+                if cells[top_index + down] == tree
+                  and cells[right_base + right_x + down] == tree then
+                  count = count + 1
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  return count
+end
+
+-- O(b + sum(t_y^2)) time, for b input bytes and t_y trees in row y.
+-- Prio f9b375f emits bounded string passes and a bulk byte conversion.
+-- The same-row pair loop uses direct dense indexing for the other corners.
 function part1(text)
-  error("part 1 not implemented")
+  local cells, rows, stride = read_forest(text)
+  return aligned_squares(cells, rows, stride)
 end
 
+-- O(b + H*T + C) time, for H rows, T trees, and C eligible square edges
+-- tested by the aligned and tilted loops. The emitted window loops advance
+-- monotonically per row pair, and each eligible edge uses bounded work.
 function part2(text)
-  error("part 2 not implemented")
+  local cells, rows, stride = read_forest(text)
+  return aligned_squares(cells, rows, stride) + tilted_squares(cells, rows, stride)
 end
-
 function main(input)
   if input.part == 1 then return part1(input.text) end
   if input.part == 2 then return part2(input.text) end

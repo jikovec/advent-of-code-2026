@@ -1,12 +1,12 @@
 release	0.1.0
 framework	5b07ea3109346ec854d8f5c62575cd93d4d6083c
 day	part	state	star	reference	optimized	test	reference_ns	optimized_ns	profile	visual	complexity
-1	1	verified	no	yes	no	passed	-	-	no	no	O(b) time, O(n) counting storage
-1	2	verified	no	yes	no	passed	-	-	no	no	O(b) time, O(n) counting storage
-2	1	verified	no	yes	no	passed	-	-	no	no	O(b) time, O(b) Prio string workspace
-2	2	verified	no	yes	no	passed	-	-	no	no	O(b) time, O(b) Prio string workspace
-3	1	not-started	no	no	no	-	-	-	no	no	-
-3	2	not-started	no	no	no	-	-	-	no	no	-
+1	1	verified	yes	yes	no	passed	-	-	no	no	O(b) time, O(n) counting storage
+1	2	verified	yes	yes	no	passed	-	-	no	no	O(b) time, O(n) counting storage
+2	1	verified	yes	yes	no	passed	-	-	no	no	O(b) time, O(b) Prio string workspace
+2	2	verified	yes	yes	no	passed	-	-	no	no	O(b) time, O(b) Prio string workspace
+3	1	verified	yes	yes	no	passed	-	-	no	no	O(b + sum(t_y^2)) time
+3	2	verified	yes	yes	no	passed	-	-	no	no	O(b + H*T + C) time
 4	1	not-started	no	no	no	-	-	-	no	no	-
 4	2	not-started	no	no	no	-	-	-	no	no	-
 5	1	not-started	no	no	no	-	-	-	no	no	-

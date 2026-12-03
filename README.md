@@ -58,16 +58,16 @@ Personal inputs belong in `inputs/dayNN.txt`. Local copies of puzzle statements 
 
 <!-- aoc-prio:progress:start -->
 
-0/24 confirmed stars; 4/24 verified parts; 3/12 scaffolded days.
+6/24 confirmed stars; 6/24 verified parts; 3/12 scaffolded days.
 
 | Day | Part | Local state | AoC star | Tests |
 | ---: | ---: | --- | --- | --- |
-| 01 | 1 | verified | no | passed |
-| 01 | 2 | verified | no | passed |
-| 02 | 1 | verified | no | passed |
-| 02 | 2 | verified | no | passed |
-| 03 | 1 | not-started | no | - |
-| 03 | 2 | not-started | no | - |
+| 01 | 1 | verified | yes | passed |
+| 01 | 2 | verified | yes | passed |
+| 02 | 1 | verified | yes | passed |
+| 02 | 2 | verified | yes | passed |
+| 03 | 1 | verified | yes | passed |
+| 03 | 2 | verified | yes | passed |
 | 04 | 1 | not-started | no | - |
 | 04 | 2 | not-started | no | - |
 | 05 | 1 | not-started | no | - |

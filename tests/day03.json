@@ -1,0 +1,10 @@
+[
+  {"part": 1, "text": "####\r\n####\r\n####", "expected": 8},
+  {"part": 2, "text": "####\r\n####\r\n####", "expected": 10},
+  {"part": 1, "text": ".#..\n...#\n#...\n..#.\n", "expected": 0},
+  {"part": 2, "text": ".#..\n...#\n#...\n..#.\n", "expected": 1},
+  {"part": 1, "text": "#.#\n#.#\n", "expected": 0},
+  {"part": 2, "text": "#.#\n#.#\n", "expected": 0},
+  {"part": 1, "text": "#####\n#####\n#####\n#####", "expected": 20},
+  {"part": 2, "text": "#####\n#####\n#####\n#####", "expected": 30}
+]
