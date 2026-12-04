@@ -42,7 +42,7 @@ Official puzzle pages for the twelve-day 2026 event. Links for future days becom
 | 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) |
 | 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) |
 | 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) |
-| 04 | [Day 4](https://adventofcode.com/2026/day/4) |
+| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) |
 | 05 | [Day 5](https://adventofcode.com/2026/day/5) |
 | 06 | [Day 6](https://adventofcode.com/2026/day/6) |
 | 07 | [Day 7](https://adventofcode.com/2026/day/7) |
@@ -58,7 +58,7 @@ Personal inputs belong in `inputs/dayNN.txt`. Local copies of puzzle statements 
 
 <!-- aoc-prio:progress:start -->
 
-6/24 confirmed stars; 6/24 verified parts; 3/12 scaffolded days.
+6/24 confirmed stars; 6/24 verified parts; 4/12 scaffolded days.
 
 | Day | Part | Local state | AoC star | Tests |
 | ---: | ---: | --- | --- | --- |
