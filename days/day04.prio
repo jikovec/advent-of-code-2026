@@ -3,10 +3,6 @@
 prio: 0.0.4
 namespace: aoc.y2026.day04
 
-## import util
-package: framework
-module: utilities
-
 ## schema Request
 text: string
 part: integer
@@ -19,12 +15,124 @@ input: Request
 
 ## script main
 ```lua
-function part1(text)
-  error("part 1 not implemented")
+function period_masks()
+  -- A 64-cell barcode has distances 1 through 63. Candidate p is
+  -- impossible if a pair of different known colors is a multiple of p apart.
+  local masks = {}
+  for period = 1, 63 do
+    local mask = 0
+    for distance = period, 63, period do mask = mask | (1 << distance) end
+    masks[period] = mask
+  end
+  return masks
 end
 
+function short_period(bytes, first, last, masks)
+  local unknown = string.byte("?")
+  local conflicts = 0
+  for left = first, last - 1 do
+    local color = bytes[left]
+    if color ~= unknown then
+      for right = left + 1, last do
+        local other = bytes[right]
+        if other ~= unknown and color ~= other then
+          conflicts = conflicts | (1 << (right - left))
+        end
+      end
+    end
+  end
+  if conflicts == 0 then return 1 end
+  for period = 2, last - first do
+    if (conflicts & masks[period]) == 0 then return period end
+  end
+  return last - first + 1
+end
+
+function long_period(bytes, first, last)
+  local unknown = string.byte("?")
+  local length = last - first + 1
+  local positions = {}
+  local colors = {}
+  for index = first, last do
+    local color = bytes[index]
+    if color ~= unknown then
+      table.insert(positions, index - first)
+      table.insert(colors, color)
+    end
+  end
+  if #positions == 0 then return 1 end
+  local anchor = first + positions[1]
+  local anchor_color = colors[1]
+
+  local seen = {}
+  local assigned = {}
+  for slot = 1, length do
+    seen[slot] = 0
+    assigned[slot] = false
+  end
+
+  for period = 1, length - 1 do
+    local fits = true
+    -- Every known color in the anchor's residue has to agree.
+    for index = anchor + period, last, period do
+      local color = bytes[index]
+      if color ~= unknown and color ~= anchor_color then
+        fits = false
+        break
+      end
+    end
+
+    if fits then
+      -- The anchor only checks its own residue. Check every residue here.
+      for index, position in ipairs(positions) do
+        local slot = position % period + 1
+        local color = colors[index]
+        if seen[slot] == period then
+          if assigned[slot] ~= color then
+            fits = false
+            break
+          end
+        else
+          seen[slot] = period
+          assigned[slot] = color
+        end
+      end
+      if fits then return period end
+    end
+  end
+  return length
+end
+
+-- O(b + sum_long(n log(p + 1) + p*k)) time for b input bytes. The emitted
+-- byte conversion is linear and each short row has at most 64 cells.
+-- For each long row, n is its length, p its shortest period, and k its
+-- number of known colors. The emitted anchor loop strides by the candidate
+-- period and surviving candidates use dense residue-table lookups.
+function part1(text)
+  assert(not string.find(text, "[^roygbv?\r\n]"), "invalid barcode cell")
+  local bytes = {string.byte(text, 1, #text)}
+  local masks = period_masks()
+  local total = 0
+  for first, after in string.gmatch(text, "()[^\r\n]+()") do
+    if after - first <= 64 then
+      total = total + short_period(bytes, first, after - 1, masks)
+    else
+      total = total + long_period(bytes, first, after - 1)
+    end
+  end
+  return total
+end
+
+-- O(b) time on the short path, or O(b + n log(p + 1) + p*k) on the long
+-- path with the same bounds as Part 1, applied to the joined barcode.
 function part2(text)
-  error("part 2 not implemented")
+  assert(not string.find(text, "[^roygbv?\r\n]"), "invalid barcode cell")
+  local barcode = string.gsub(text, "[\r\n]", "")
+  local length = #barcode
+  if length == 0 then return 0 end
+  local bytes = {string.byte(barcode, 1, length)}
+  if length <= 64 then return short_period(bytes, 1, length, period_masks()) end
+  return long_period(bytes, 1, length)
 end
 
 function main(input)
