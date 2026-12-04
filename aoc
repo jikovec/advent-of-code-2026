@@ -5,11 +5,17 @@ if [[ ! -x "$root/framework/aoc" ]]; then
     echo "Initialize framework: git submodule update --init" >&2
     exit 1
 fi
-if [[ -z "${PRIO:-}" && -x "$root/.aoc/prio/bin/prio" ]]; then
-    export PRIO="$root/.aoc/prio/bin/prio"
+revision="$(cat "$root/framework/prio-revision")"
+upstream="github:trioseed/prio-lang/$revision"
+if [[ -z "${PRIO:-}" ]]; then
+    toolchain="$root/.aoc/prio-$revision"
+    if [[ ! -x "$toolchain/bin/prio" ]]; then
+        mkdir -p "$root/.aoc"
+        nix build --out-link "$toolchain" "$upstream#prio"
+    fi
+    export PRIO="$toolchain/bin/prio"
 fi
 if ! command -v cargo >/dev/null 2>&1; then
-    upstream="github:trioseed/prio-lang/$(cat "$root/framework/prio-revision")"
     exec nix develop "$upstream" --command "$root/framework/aoc" --root "$root" "$@"
 fi
 exec "$root/framework/aoc" --root "$root" "$@"

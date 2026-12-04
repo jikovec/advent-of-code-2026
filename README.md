@@ -9,12 +9,10 @@ On Linux with Nix:
 ```sh
 git clone --recurse-submodules https://github.com/jikovec/advent-of-code-2026.git
 cd advent-of-code-2026
-mkdir -p .aoc
-nix build --out-link .aoc/prio "github:trioseed/prio-lang/$(cat framework/prio-revision)#prio"
 ./aoc verify
 ```
 
-For an existing checkout, run `git submodule update --init` before building the pinned toolchain. The launcher uses `.aoc/prio/bin/prio` by default if present. When Cargo is unavailable it enters the pinned Prio Nix shell. After acquiring the pinned framework, compiler and Cargo dependencies, daily development can run offline.
+For an existing checkout, run `git submodule update --init` to synchronize the framework. By default, the launcher builds or reuses the Nix toolchain at `.aoc/prio-<revision>/bin/prio` using the full revision in `framework/prio-revision`. Set `PRIO` to explicitly override the compiler. When Cargo is unavailable the launcher enters the pinned Prio Nix shell. After acquiring the pinned framework, compiler and Cargo dependencies, daily development can run offline.
 
 ## Daily workflow
 

@@ -19,9 +19,7 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Verify pinned Prio portfolio
         run: |
-          mkdir -p .aoc
           upstream="github:trioseed/prio-lang/$(cat framework/prio-revision)"
-          nix build --out-link .aoc/prio "$upstream#prio"
           test "$(git -C framework rev-parse HEAD)" = "$(sed -n '2s/^framework\t//p' progress.tsv)"
           nix develop "$upstream" --command ./aoc verify
           git diff --check

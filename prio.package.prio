@@ -1,0 +1,14 @@
+# Advent of Code 2026 package
+
+prio: 0.0.3
+namespace: aoc.y2026
+
+## record package
+format: 1
+id: aoc.y2026
+version: "0.1.0"
+
+## record dependency.framework
+id: aoc.framework
+version: "0.1.0"
+path: framework
