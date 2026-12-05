@@ -1,0 +1,35 @@
+# Advent of Code 2026 — Day 05
+
+prio: 0.0.4
+namespace: aoc.y2026.day05
+
+## import util
+package: framework
+module: utilities
+
+## schema Request
+text: string
+part: integer
+
+## subagent solve
+version: 0.1.0
+purpose: Solve the selected puzzle part
+entry: main
+input: Request
+
+## script main
+```lua
+function part1(text)
+  error("part 1 not implemented")
+end
+
+function part2(text)
+  error("part 2 not implemented")
+end
+
+function main(input)
+  if input.part == 1 then return part1(input.text) end
+  if input.part == 2 then return part2(input.text) end
+  error("unsupported part")
+end
+```
